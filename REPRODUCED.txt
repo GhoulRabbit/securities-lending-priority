@@ -1,0 +1,51 @@
+Reproduction record, December 19, 2026
+How much can securities lending bids fall without changing any loan? · Version 1.0
+Windows x64, CPython 3.12.14, xlrd 2.0.2. Assertions on.
+
+The comparison began in a new virtual environment with a fresh package
+installation. The collector retrieved the 26 quarterly inputs from the Federal
+Reserve Bank of New York a second time. All 26 matched byte for byte.
+The final clean directory began with code, requirements and a manifest only.
+The strict offline run used that independent download. The sorted panel
+digest is 8b8db61374ee4720339035e82cc0dcd8cc38c93e1919fc28aed9acec8e575ac3.
+All 10 results files reproduced byte for byte.
+
+The program reconciled 368,704 loan lines over 812 dates.
+738 retained dates, 126,650 issue auctions and 10,920 full issues with premium.
+An independent arithmetic test checked both cutoffs on all 10,920 issues.
+2,560 small public configurations, 51,612 queue comparisons, 12,150 balance
+checks, 9,996 fixed-block thresholds and 500 small flow games verified.
+The generated serial and proportional paths are finite checks.
+Theorems and identification assumptions are developed in the paper.
+
+SHA-256 of all other files in this release
+705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da  .gitattributes
+9464a15a8785a4b8f4bd77cf4bfcb0cf685e76f8bc0060910f6f51a9cc7b93ce  CITATION.cff
+8d6dd41cc67d123d90535b6a77c9444e2990f9a355cfe1714b7f1efb33ad79b2  README.md
+51bb9996fad25e4396ca4afce2044f26e6dfe03e0ed18368933eb687288157d7  REPLICATION.md
+1ec2b001a32c59a467db1d6f58e7eb7e9be29d789e1fa21b26f192311fe39244  code/audit.py
+575f672421d94372d1c5e7c39a7b03915b3a1af64d66d18d3f55d75ed9913721  code/est.py
+1b29754f84aa0a01a4cac3002574b405384012d40fb7ad841125b9b54d5b7631  code/exact.py
+2ffe688d2ee1102ac3b9ff03edda987d434ae84c3f62119e77ee6bbc63855582  code/guard.py
+1e7d83f06ef94d7fc613ab5249feba7a187da8f936b3d8fa1dbaa20043807712  code/panel.py
+389ee8082c963f5f972f6f342bd026719ff21a01014851305c78bb4334de3d54  code/report.py
+71c37362650e4a894d218b4d8559967ecd85af780f909b084c181ab14003b8a6  code/run.py
+448cf0e38819d54e39ef47d3244c50850442a6a74dc051d2230a6888a9e4757c  code/shares.py
+81d60dbcd7a2899ce98b5fc08900e1863dc9fe76470f1945c1cde6f62d3f2144  code/source.py
+41d2c160986e9fc01a2191b8ac069a8ae3e3bf8e36bb39173cb9f198f3387b02  code/timing.py
+dd6b157228c75717d92e5537bcb6d71cf0851bf464a002a8f776c5e1d0515130  code/verify.py
+f01f2ba299cbf1ca182a0bf6c4db1d88ab0ad3067c818e95bd4628ff993bf9c6  data/sources.json
+0711be4f4b45d6d7625c7a91843c4ab344530dec9dfc5212178a3e0de24d12e5  index.html
+ec85d9d5febe39f775042d2e4706319fba796efed1c1f33529c616a284ceec9f  paper.pdf
+d6abf8429f7e15f9e61fbff70a1eaa71721abfc374489b39e3cd4b7be28ee605  paper.tex
+ccc8b6b3d7ce63c5f9eb08a990fba1b31f62e268b36db11d2d0087c3542732bf  requirements.txt
+fb6a4a3852623a547662860fd52b330e2b5507535b2a17590e84806ab7d12c70  results/checks.json
+f156415289c23df7ecf12c71fbb06ca602c235778ee596cf7d533ddb015a8c03  results/cuts.csv
+7f4f7f2dfa8e590f6e4679d34366a410a504c034f9b11c49f6b240c00471aeb5  results/daily.csv
+132372df150b6e46132b839d47f569a57a185dd351e4d288ddb9b469da780be6  results/differences.csv
+877ece39567cedb5d3fa886684d2cd04bad91d0276f2a5e75fb7cd22100074fb  results/exclusions.csv
+bf17ed69b4b0a30a84bfa4c9266417f1f94073663eebc956d91269d12b071fa8  results/joint.json
+e01e381e7f7d70ecf3962cab82839bc1ff1477e76c7e9643227a53c33fce2bd2  results/sample.json
+797e96dc7a9344428b94908de9616937b5eee7100bcf95808675c5dacfe9e862  results/segments.csv
+edef430007e732684be2526156b32ec8614b4b4ab1e81ad50f489cc8504fd7b3  results/sharing.csv
+3ec9ab1aa9a9753a1cd73abd0767766aef8a0c4feb0592da191aa827e0fc6668  results/timing.csv

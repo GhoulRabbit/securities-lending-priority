@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the preprint and the replication version used."
+title: "How much can securities lending bids fall without changing any loan?"
+type: software
+authors:
+  - family-names: Nie
+    given-names: Zirun
+    affiliation: "Qiuzhen College, Tsinghua University"
+version: "1.0"
+date-released: "2026-12-19"
+repository-code: "https://github.com/GhoulRabbit/securities-lending-priority"
+url: "https://ghoulrabbit.github.io/securities-lending-priority/"
+preferred-citation:
+  type: report
+  title: "How much can securities lending bids fall without changing any loan?"
+  authors:
+    - family-names: Nie
+      given-names: Zirun
+  institution:
+    name: "Qiuzhen College, Tsinghua University"
+  year: 2026
+  version: "1.0"
+  url: "https://github.com/GhoulRabbit/securities-lending-priority/tree/v1.0"

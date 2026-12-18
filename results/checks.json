@@ -1,0 +1,19 @@
+{
+  "balance_tests": 12150,
+  "block_caps": 9996,
+  "exact_paths": 10772,
+  "hidden_multisets": 11152,
+  "hidden_replays": 51612,
+  "positive_pairs": 184405,
+  "proportional_guard_checks": 5380,
+  "proportional_paths": 2690,
+  "public_frontiers": 2560,
+  "rate_representations": 1515,
+  "serial_guard_checks": 8079,
+  "serial_next_fails": 3582,
+  "serial_paths": 2693,
+  "serial_safe": 10920,
+  "spare_next_fails": 3740,
+  "spare_safe": 10920,
+  "unprotected_changes": 955
+}

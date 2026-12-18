@@ -1,0 +1,140 @@
+{
+  "provider": "Federal Reserve Bank of New York",
+  "retrieved": "2026-12-19 (Asia/Shanghai)",
+  "quarterly": "https://www.newyorkfed.org/markets/omo_transaction_data",
+  "daily": "https://www.newyorkfed.org/markets/desk-operations/securities-lending",
+  "terms": "https://www.newyorkfed.org/privacy/termsofuse",
+  "sources": [
+    {
+      "file": "2021q3.xls",
+      "url": "https://www.newyorkfed.org/medialibrary/media/markets/DFA/sec_lending_data_2021_q3.xls",
+      "sha256": "a159334d6b154fb418816e5665e38b22d6e110f1eaf1deed9dc4aa0aee3a25b3"
+    },
+    {
+      "file": "2021q3.json",
+      "url": "https://markets.newyorkfed.org/api/seclending/seclending/results/details/search.json?startDate=2021-07-01&endDate=2021-09-30",
+      "sha256": "b167c581c5f722d5482c0cc9597aa5f2b98cb38e8195e7805d4d28e28486060b"
+    },
+    {
+      "file": "2021q4.xls",
+      "url": "https://www.newyorkfed.org/medialibrary/media/markets/DFA/sec_lending_data_2021_q4.xls",
+      "sha256": "2f56b7b1b5947570fc0c50abb138c010c7b1dbca5274d2a5353d6a7c148bbad9"
+    },
+    {
+      "file": "2021q4.json",
+      "url": "https://markets.newyorkfed.org/api/seclending/seclending/results/details/search.json?startDate=2021-10-01&endDate=2021-12-31",
+      "sha256": "984b50350e536d06f3c31656a2e532d233ff0fa3b85fc4ad2c1db898573a1f3a"
+    },
+    {
+      "file": "2022q1.xls",
+      "url": "https://www.newyorkfed.org/medialibrary/media/markets/DFA/sec_lending_data_2022_q1.xls",
+      "sha256": "c97f254cb6e4bb8807639272b407bdfdecf192e77e317f60b9495ba289229c94"
+    },
+    {
+      "file": "2022q1.json",
+      "url": "https://markets.newyorkfed.org/api/seclending/seclending/results/details/search.json?startDate=2022-01-01&endDate=2022-03-31",
+      "sha256": "26850c98c030119c96430a43755dbe130ef796ee81140c9c5087817b8233a31a"
+    },
+    {
+      "file": "2022q2.xls",
+      "url": "https://www.newyorkfed.org/medialibrary/media/markets/DFA/sec_lending_data_2022_q2.xls",
+      "sha256": "4c63a45b2746c2a71e70992795df0f234f4687e56dd3e4aba91f66e790c3fdc9"
+    },
+    {
+      "file": "2022q2.json",
+      "url": "https://markets.newyorkfed.org/api/seclending/seclending/results/details/search.json?startDate=2022-04-01&endDate=2022-06-30",
+      "sha256": "4e183b4fd28e0d33ea6156133eb99e9ed31292ea21e57830f31ef130334b92b3"
+    },
+    {
+      "file": "2022q3.xls",
+      "url": "https://www.newyorkfed.org/medialibrary/media/markets/DFA/sec_lending_data_2022_q3.xls",
+      "sha256": "4280d264368998a6e55458458a95d1584ebd28c347307489bdfaf60dfcdf6e71"
+    },
+    {
+      "file": "2022q3.json",
+      "url": "https://markets.newyorkfed.org/api/seclending/seclending/results/details/search.json?startDate=2022-07-01&endDate=2022-09-30",
+      "sha256": "aee699c3b71beb4e1fc82e58c13ad2ceb36ef7aea85c738593ae5e7a2fb0edb1"
+    },
+    {
+      "file": "2022q4.xls",
+      "url": "https://www.newyorkfed.org/medialibrary/media/markets/DFA/sec_lending_data_2022_q4.xls",
+      "sha256": "bb2a88e45e49e40ed68c64b6e89d1ba02cc5acae426d9d8ff19e96ca0cfc8b44"
+    },
+    {
+      "file": "2022q4.json",
+      "url": "https://markets.newyorkfed.org/api/seclending/seclending/results/details/search.json?startDate=2022-10-01&endDate=2022-12-31",
+      "sha256": "e564040bdb5930c4725d15f36ca951ef81784771be5258b233cfe7dfc20d62fc"
+    },
+    {
+      "file": "2023q1.xls",
+      "url": "https://www.newyorkfed.org/medialibrary/media/markets/DFA/sec_lending_data_2023_q1.xls",
+      "sha256": "5ab46aa9e6e8f2fff2f34dbbb53cbb37fbecc37b786a07808c9421809096133f"
+    },
+    {
+      "file": "2023q1.json",
+      "url": "https://markets.newyorkfed.org/api/seclending/seclending/results/details/search.json?startDate=2023-01-01&endDate=2023-03-31",
+      "sha256": "7fe11a9ac7f7455407bbc5b044fe22b893d31154cc4883543bf9006c0c0e62b7"
+    },
+    {
+      "file": "2023q2.xls",
+      "url": "https://www.newyorkfed.org/medialibrary/media/markets/DFA/sec_lending_data_2023_q2.xls",
+      "sha256": "0a092c968425533311d8e0e2c7845e84d6f5af1c14155e73047f62b4a985199b"
+    },
+    {
+      "file": "2023q2.json",
+      "url": "https://markets.newyorkfed.org/api/seclending/seclending/results/details/search.json?startDate=2023-04-01&endDate=2023-06-30",
+      "sha256": "b75a38809ce64fe26146a8ec6d6f9211d390d45c3bebf52082e2297caab46a71"
+    },
+    {
+      "file": "2023q3.xls",
+      "url": "https://www.newyorkfed.org/medialibrary/media/markets/DFA/sec_lending_data_2023_q3.xls",
+      "sha256": "47c81f4fd9bcb0f44280004d8fcfb4d47e184ce669a869d2632dfd4a81ac5c32"
+    },
+    {
+      "file": "2023q3.json",
+      "url": "https://markets.newyorkfed.org/api/seclending/seclending/results/details/search.json?startDate=2023-07-01&endDate=2023-09-30",
+      "sha256": "5a667fe5d7d6fa525dab2994e69f7f5ba6e28b7866f4adb162b32584d25ff41c"
+    },
+    {
+      "file": "2023q4.xls",
+      "url": "https://www.newyorkfed.org/medialibrary/media/markets/DFA/sec_lending_data_2023_q4.xls",
+      "sha256": "afb55612ea7a2a57c5c7839512a6900b57267977d1fb03c8e56bc53075b0fab6"
+    },
+    {
+      "file": "2023q4.json",
+      "url": "https://markets.newyorkfed.org/api/seclending/seclending/results/details/search.json?startDate=2023-10-01&endDate=2023-12-31",
+      "sha256": "12e982581bf68941e29ed78f4813e56aba3ff51ee5113c4dad5d8018bb7e204c"
+    },
+    {
+      "file": "2024q1.xls",
+      "url": "https://www.newyorkfed.org/medialibrary/media/markets/DFA/sec_lending_data_2024_q1.xls",
+      "sha256": "f3aeb679bab6520622861a24aca4e7ca8f17fb3ff4e49f9c298d87f6dac5e0c8"
+    },
+    {
+      "file": "2024q1.json",
+      "url": "https://markets.newyorkfed.org/api/seclending/seclending/results/details/search.json?startDate=2024-01-01&endDate=2024-03-31",
+      "sha256": "edd373448d55e1627f3144734077fc3342e4a03291c2f6f39d4edede37a268ee"
+    },
+    {
+      "file": "2024q2.xls",
+      "url": "https://www.newyorkfed.org/medialibrary/media/markets/DFA/sec_lending_data_2024_q2.xls",
+      "sha256": "e5292160611f42351dbdd6f0c7a2c4db4c9dd4f54fead726f8dc694b335b8ef1"
+    },
+    {
+      "file": "2024q2.json",
+      "url": "https://markets.newyorkfed.org/api/seclending/seclending/results/details/search.json?startDate=2024-04-01&endDate=2024-06-30",
+      "sha256": "14dea5e86b4eb0a68c26cc52207863177d931c87fe17930dd179eedf0c3f4cad"
+    },
+    {
+      "file": "2024q3.xls",
+      "url": "https://www.newyorkfed.org/medialibrary/media/markets/DFA/sec_lending_data_2024_q3.xls",
+      "sha256": "ba042c1d16bdc6627edecaebd453e5d6049619940fbf244dc01e6b3697697151"
+    },
+    {
+      "file": "2024q3.json",
+      "url": "https://markets.newyorkfed.org/api/seclending/seclending/results/details/search.json?startDate=2024-07-01&endDate=2024-09-30",
+      "sha256": "d1813dacb771f471ac1c56a4180e3946772806a6e06b489e4bb4073781ad51f5"
+    }
+  ],
+  "panel_sha256": "8b8db61374ee4720339035e82cc0dcd8cc38c93e1919fc28aed9acec8e575ac3"
+}

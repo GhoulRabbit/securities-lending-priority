@@ -1,0 +1,1205 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{booktabs,amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tb}{\fontsize{10.7bp}{14bp}\selectfont\setlength{\tabcolsep}{5bp}}
+\hypersetup{pdftitle={How much can securities lending bids fall without changing any loan?},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries How much can securities lending bids fall\\without changing any loan?\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 19 December 2026
+\end{center}
+\noindent\textbf{Abstract.}
+A securities loan can be filled in full and still require a high bid.
+A lower fee can push its auction behind another security, freeing
+a rival's borrowing capacity just when the two dealers compete.
+We construct bid reductions that preserve every dealer's position
+in every security for all losing bids consistent with specified
+restrictions. An order statistic of a dealer's other loans bounds
+the priority at which the dealer can change an award.
+With fixed unit priority we obtain the sharp bound in a model
+that leaves legacy capacity and blocked bids unobserved.
+In 738 New York Fed operations, a test allowing flexible rationing
+covers \$18.43 million of the \$22.64 million in scheduled fees
+above the minimum on fully served issues. Ignoring evidence from
+later loans reduces the certified amount to \$5.98 million.
+Holding each disclosed line size fixed retains \$18.32 million.
+Individual opportunities can overlap. On one date nine dealers
+could each save three price increments in isolation, yet only three
+increments were available to them together.
+These are retrospective comparisons at fixed quantities and rival
+orders. They do not measure attainable trading profits.
+
+\section{A loan that moves another auction}\label{sec:example}
+
+A dealer asks to borrow a Treasury note. The lender fills every
+request for that note. Would a lower bid have secured the same
+loan? In a single pay-as-bid auction, one expects the answer to be
+yes. At the New York Fed, the bid can also affect the time at
+which the dealer and its rivals spend their borrowing capacity.
+A dealer already bidding the minimum can spoil the experiment.
+
+\begin{center}
+{\tb
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Security & Supply & Dealer A & Dealer B\\
+\midrule
+Note & 2 & 1 at 9 & 1 at 5\\
+Bill & 1 & 1 at 6 & 1 at 7\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+Quantities are lots. Rates are annual basis points. Dealer A has
+room for two lots, B for one. The issue with the highest average
+bid goes first. The note scores 7 and the bill 6.5. Both dealers
+get the note. B has exhausted its limit, so A also gets the bill.
+Now let A bid 5 for the note. The bill goes first, B wins it,
+and A alone receives the note. A has lost a loan on which it
+never changed its bid.
+
+If B had bid 5 for the bill, the original awards, the submitted
+quantities and the winning fees would all have been the same.
+Now the bill goes to A under either order. The missing bid is
+exactly what distinguishes the two cases. A public observer who
+takes the average winning fee as the auction score will assign
+the bill a score of 6 in both.
+
+The central observation is that the data also contain evidence
+\emph{against} such switches. Suppose B had obtained another
+loan at the minimum in a fully served auction with score 5.
+B must have had room for at least one more lot when the bill
+with score 6.5 was processed. With a fixed priority queue, the
+original bill allocation would already have reflected B's
+higher bid. The extra late loan rules out the first story.
+A loan priced at the minimum can thus be valuable evidence
+for a price cut elsewhere.
+
+We turn this observation into three results. First, a lower bid
+can only delay an issue relative to issues whose bids are fixed.
+For a fixed queue, checking whether one additional lot would
+matter at each such crossing gives an exact test even if many
+issues move together. Second, the cheapest fully served loans in
+a dealer's portfolio restrict which crossings could matter. This
+yields a test using only disclosed data. We give a conservative
+version for flexible tie allocation and a matching construction
+under explicit assumptions on hidden orders. Third, the
+resulting bounds concern the total fee on a security. Giving
+each dealer its entire individual saving can spend the same
+reduction twice. We compute the fraction that all dealers
+can receive together.
+
+\paragraph{The empirical question.}
+Fleming and Garbade \cite{fg} use securities loan auctions
+from 1999 to 2002 and private-market prices to study the law
+of one price. They find that dealers sometimes overpay even
+when information available before bidding reveals a lack of
+competition. Here we condition on the realized tender quantities
+and use delayed disclosures of the winning portfolios. Even on a
+day with a heavily rationed security, one may be able to reduce the
+fees on many other loans without disturbing a single position.
+Conversely, full service alone need not justify a reduction
+to the minimum.
+
+The distinction matters for magnitude. In our sample, fully
+served issues account for 98.0\% of issue auctions but only
+18.6\% of fees above the reserve. The main test covers 81.4\%
+of the latter group's premium, or 15.1\% of the premium on all
+loans. Of the \$18.43 million it covers, \$16.68 million comes
+from days on which some issue with positive supply was rationed.
+
+\paragraph{Relation to auction theory.}
+Benoît and Krishna \cite{bk} show how financial constraints
+make order of sale important in multiple-object auctions.
+In this application it is the quantity borrowed that uses up the
+limit, and the bids determine the order. Hortaçsu, Kastl and
+Zhang \cite{hkz} estimate shading and surplus in Treasury
+issuance auctions. Kasberger and Woodward \cite{kw} derive
+prior-free bids for multi-unit auctions by minimizing maximum
+loss. We neither recover values nor choose a bid before seeing
+the outcome. We ask which fee changes can be certified after the
+auction while holding fixed the entire allocation, including
+loans to competitors. This gives a partial identification
+problem even when every winning bid is disclosed.
+
+The timing distinction also limits the interpretation. A bidder
+in the first example might rationally pay 9 because it fears
+losing the bill, even if the hidden bid turns out to be 5.
+None of our dollar amounts requires a claim about what the
+bidder knew or how it should have behaved.
+
+\section{What the auction record reveals}\label{sec:record}
+
+\paragraph{The institution.}
+The System Open Market Account (SOMA) lends securities to primary
+dealers against securities collateral. The New York Fed's terms and
+October 2021 FAQ \cite{terms} describe multiple-price auctions,
+a minimum annual rate of five basis points, two bids per dealer
+per issue, a one-basis-point rate increment and a \$1 million
+par increment. Each firm can bid across issues without a common
+limit on total submissions. Awards count against both a per-issue
+limit of one quarter of theoretical availability and a \$5 billion
+outstanding par limit per dealer. Loans still outstanding at the
+auction reduce these limits. Availability for actual delivery can
+fall short of theoretical availability. The Desk retains discretion
+over awards.
+
+The FAQ orders issues by decreasing weighted-average bid rate.
+We model this as the par-weighted average over the original
+reported submissions, computed once for each issue. This convention
+matters. Recomputing priorities after dropping bids by firms
+that reach their limits could change the order of untouched
+issues. Neither the priority scores of rationed issues nor that
+intermediate processing history appear in the public data.
+We explicitly condition on a fixed ordering rule and report a
+sensitivity calculation for rounded scores. We use several
+allocations within an issue and distinguish them from the
+published terms.
+
+\paragraph{Orders and scores.}
+Fix a day. One lot is \$1 million par. Let $d$ index dealers and
+$i$ index securities with at least one bid. A bid specifies an
+integer quantity and an integer premium $p\ge0$ over the five
+basis point minimum. Call $p$ times the number of lots its
+premium mass. One unit of mass, a \emph{tick}, costs one basis
+point on one lot for the contractual term. Its dollar value can
+differ by security. Each dealer submits at most two rate levels
+per issue. Equal rates can be combined.
+
+Write $S_i$ for submitted lots, $V_i$ for actual supply, $T_i$
+for theoretical supply and $A_i$ for accepted lots. Write
+$w_{di}$ for dealer $d$'s accepted lots and $m_{di}$ for their
+premium mass. Set
+\[
+ U_i=S_i-A_i,\qquad M_i=\sum_d m_{di},\qquad W_d=\sum_i w_{di}.
+\]
+The data identify these quantities by combining two releases.
+A \emph{full} issue has $U_i=0$. A \emph{rationed} issue has
+$U_i>0$, including the cases of zero supply and unallocated
+stock. Denote these two sets by $I$ and $J$.
+Auction scores in excess basis points satisfy
+\begin{equation}\label{eq:score}
+ b_i=M_i/S_i\quad(i\in I),\qquad
+ b_j=(M_j+z_j)/S_j\quad(j\in J),\quad z_j\in\mathbb Z_{\ge0}.
+\end{equation}
+Here $z_j$ is the premium mass of unsuccessful lots. The
+winning average, where defined, subtracting the reserve,
+is $M_j/A_j$. A rationed issue may have a score on either side
+of that average.
+
+\paragraph{Capacity and replay.}
+Let $C_d\ge W_d$ be the dealer's available daily limit after old
+obligations. Let $L_{di}$ be its effective local limit after
+issue restrictions. Both are fixed integer limits on new lots.
+A legacy position can leave a dealer no room for new borrowing.
+The remaining daily room is $C_d$ less all earlier new awards.
+Process issues in weakly decreasing score order with a fixed
+tie key. Hold supplies, eligibility, priority keys, limits and
+any discretionary exclusions fixed throughout a replay.
+A full issue that can still serve all its orders does so at
+the submitted fees. In particular, lowering a rate never creates
+a discretionary rejection in this exercise.
+
+On each rationed issue, fix the set of eligible orders. The
+allocation, including fees on won lots, is deterministic given
+the fixed issue book and the following truncated dealer quantities:
+\[
+ e_{dj}(r)=\min\{r,L_{dj},N_{dj}\}.
+\]
+Here $r$ is the dealer's daily room on entry and $N_{dj}$ its
+eligible requested quantity. Thus enlarging a limit that already
+allows all locally feasible demand has no effect. A fixed bid
+ladder determines which units are eligible at any truncated
+quantity. An unchanged award on an issue always means the same
+dealer quantities at the same winning rates there. The baseline
+also imposes
+\begin{equation}\label{eq:spare}
+ A_j<V_j\quad\Longrightarrow\quad
+ w_{dj}=e_{dj}(r_{dj})\quad\text{for every }d,
+\end{equation}
+where $r_{dj}$ is original entry room. In words, unallocated stock
+can coexist with unsuccessful bids only after eligibility or limits
+have intervened. We also report a bound dropping \eqref{eq:spare}.
+These conditions allow prorating marginal ties after clipping
+each dealer's requests, with fixed rounding and tie keys.
+
+\paragraph{What may change.}
+On each full issue we allow a dealer to replace its winning
+schedule by at most two rates with the same total lots and
+weakly smaller premium mass. All bids on rationed issues stay
+fixed. A successful replay gives every firm exactly its original
+quantity of every security and leaves all winning fees on $J$
+unchanged. Thus changed fees on $I$ account for the entire
+difference. We call a schedule \emph{safe} for a class of books
+if it succeeds in every book in the class. The class specifies
+the unobserved bids, room, priorities and allocation conventions
+that can reproduce the record. The test below holds uniformly
+over these choices. It also covers reversions to the original
+bids by any subset of dealers.
+
+\paragraph{Why one can follow the original allocation.}
+Trace the new order up to the first change in the allocation,
+ignoring the intended rate changes on $I$. A full issue cannot
+be the first change. Earlier quantities are original quantities,
+and each dealer's entire original portfolio fits its limits.
+Every dealer can therefore still take its full order on the
+issue in question. By contrast, a rationed issue $j$ might
+see additional daily room. The relative order within $J$ has
+not changed, and a full issue can only fall back relative to $j$.
+Consequently the increase for dealer $d$ is exactly
+\begin{equation}\label{eq:cross}
+ \Delta_{dj}=\sum_{\substack{i\in I:\ i\text{ before }j\text{ originally}\\
+                                        j\text{ before }i\text{ in replay}}}w_{di}.
+\end{equation}
+At a first change we are entitled to use the original quantities
+in this sum. If the sum is zero for every dealer, the rationed
+allocation must be unchanged. This is why the relevant names on
+a repriced issue include every winner, even those who leave
+their bids untouched.
+
+\section{A price bound from later loans}\label{sec:guard}
+
+Consider a dealer that wins on a full issue $i$ and might have
+lost bids on a rationed issue $j$. If $j$ moves ahead of $i$,
+the dealer could use some of the room that $i$ used to consume.
+To exclude this possibility we need a lower bound on unused
+room \emph{at} $j$. End-of-day room is only part of that bound.
+
+For all $d$ take any valid integer lower bound
+$0\le h_d\le C_d-W_d$. The main specification uses $h_d=0$.
+For each $j$ with $V_j>0$, put
+\begin{align}
+ R_{dj}&=\min\{U_j,(\overline L_{dj}-w_{dj})_+\},\label{eq:r}\\
+ m^*_{dj}&=
+ \begin{cases}
+ R_{dj}&\text{if }A_j=V_j,\\
+ \min\{1,R_{dj}\}&\text{if }A_j<V_j .
+ \end{cases}\label{eq:need}
+\end{align}
+Here $x_+=\max(x,0)$ and $\overline L_{dj}$ is an upper bound
+on $L_{dj}$. We use $\lceil T_j/4\rceil$ in this sufficient
+condition, allowing the higher adjacent integer. Assign
+$m^*_{dj}=0$ at zero supply. Only $U_j$ of the outstanding
+requests of \emph{all} dealers were left unfilled, so $R_{dj}$
+bounds the number of additional locally admissible lots for
+this dealer.
+
+\begin{lemma}\label{lem:room}
+For $V_j>0$, if $r_{dj}-w_{dj}\ge m^*_{dj}$, adding any amount of daily
+room to dealer $d$ leaves its truncated quantity unchanged.
+The same conclusion holds without \eqref{eq:spare} if
+$m^*_{dj}=R_{dj}$ throughout positive supply.
+\end{lemma}
+\begin{proof}
+At positive supply, $N_{dj}\le w_{dj}+U_j$ and
+$L_{dj}\le\overline L_{dj}$. Thus
+$r_{dj}\ge w_{dj}+R_{dj}$ allows all the locally admissible
+units. With stock left, if $R_{dj}>0$ and $r_{dj}>w_{dj}$,
+equation \eqref{eq:spare} forces the minimum of $N_{dj}$
+and $L_{dj}$ to equal $w_{dj}$. Again daily room can be
+increased without changing the effective quantity. At zero supply the allocation is always empty.
+\end{proof}
+
+\paragraph{An order statistic.}
+Make a sorted list $D_d$ for each dealer. Include $w_{di}$
+copies of $b_i$ for every $i\in I$, even when the score is zero.
+Use ascending order. Let $n_{dj}=m^*_{dj}-h_d$.
+Omit a pair $(d,j)$ if $n_{dj}\le0$. Otherwise write
+$\theta_{dj}$ for entry $n_{dj}$ in $D_d$, taking it to be
+$+\infty$ if the list is too short. This single number answers
+the following question. How high could the priority of $j$ be
+if extra room could affect its outcome?
+
+If $b_j>\theta_{dj}$, at least $n_{dj}$ of the dealer's full
+lots were awarded strictly after $j$. Indeed
+\begin{equation}\label{eq:tail}
+ r_{dj}-w_{dj}
+ = C_d-W_d+\sum_{k\ {\rm after}\ j} w_{dk}
+ \ \ge\ h_d+\sum_{i\in I:\,b_i<b_j} w_{di}.
+\end{equation}
+The right-hand side is then at least $m^*_{dj}$.
+Lemma~\ref{lem:room} applies. Strict inequalities in this
+argument allow the observer to be ignorant of tie order.
+
+\paragraph{Which priorities can cross?}
+For every $i\in I$, consider each $d$ with $w_{di}>0$ and
+each retained $(d,j)$. If issue $j$ originally followed $i$,
+could cross it, and could benefit from the increase in room
+for $d$, its score must lie in
+\begin{equation}\label{eq:grid}
+ B_{idj}=\left\{\frac{k}{S_j}:
+ k\in\mathbb Z,\quad M_j\le k\le S_j\min(b_i,\theta_{dj})\right\}.
+\end{equation}
+Let $\beta_i$ be the largest member of the union of these
+sets over $d,j$, with $\beta_i=-\infty$ for an empty union.
+The following retained premium mass suffices:
+\begin{equation}\label{eq:keep}
+ K_i=
+ \begin{cases}
+ 0&\text{if }\beta_i=-\infty,\\
+ \min\{M_i,\,1+\lfloor S_i\beta_i\rfloor\}
+       &\text{otherwise}.
+ \end{cases}
+\end{equation}
+
+\begin{theorem}\label{thm:safe}
+Suppose each dealer weakly reduces its premium mass on each
+full issue, keeping its quantity, and all rationed bids stay
+fixed. Every simultaneous choice retaining at least $K_i$
+on each $i\in I$ is safe under the assumptions of
+Section~\ref{sec:record}. The assertion holds for any subset
+of the proposed dealer changes.
+\end{theorem}
+\begin{proof}
+At a first change, necessarily on some $j\in J$ with positive
+supply, at least one dealer's truncated quantity changes.
+Otherwise the allocation rule has identical inputs. For this
+dealer, \eqref{eq:cross} supplies a crossed issue $i$ with
+$w_{di}>0$. By Lemma~\ref{lem:room} and \eqref{eq:tail},
+$n_{dj}>0$ and $b_j\le\theta_{dj}$. Also $b_j\le b_i$
+originally and \eqref{eq:score} holds. Thus $b_j\in B_{idj}$.
+If $K_i=M_i$ the score of $i$ is unchanged, so no crossing
+is possible with a fixed tie key. Otherwise its new score is
+at least $K_i/S_i>\beta_i\ge b_j$, also impossible.
+Restoring any proposed change to its original bid only raises
+the retained mass toward $M_i$. This proves the subset claim.
+\end{proof}
+
+Formula \eqref{eq:keep} is the smallest mass that either leaves
+the score unchanged or keeps it strictly above all the scores
+in \eqref{eq:grid}. Some of those scores may be infeasible
+when one imposes additional information on losing bids.
+We give an exact calculation for a specific class next.
+
+\paragraph{Rounding and a weaker order assumption.}
+Suppose ranking uses a common nondecreasing rounding rule with
+a fixed tie key. Assume an issue processed before another has
+exact score at least the latter's score minus $\epsilon$.
+Use $\theta_{dj}+\epsilon$ and $b_i+\epsilon$ in the upper
+limit of \eqref{eq:grid}, and add another $\epsilon$ to the
+largest grid point when computing the required separating
+score. In \eqref{eq:tail}, count only $b_i<b_j-\epsilon$.
+These changes cover the three comparisons in the proof:
+originally later full lots, the original position of $i$, and
+the proposed position of $i$. Monotonicity keeps the sign of
+\eqref{eq:cross}. A score rounded to the nearest tenth of a
+basis point with fixed ties permits $\epsilon=0.1$. The
+published rounding of the \emph{award} rate does not establish
+how the \emph{bid} score was ranked.
+
+\section{An exact bound with fixed unit priority}\label{sec:sharp}
+
+A rationed issue that sells out poses a particular problem.
+Under proportional rationing a dealer can have unspent room
+and still change the shares at the marginal rate when this room
+increases. Consider instead a fixed queue. Order eligible units
+by descending rate, with any fixed order on equal rates, and
+scan once. Admit a unit if stock, its dealer's local ceiling and
+that dealer's remaining daily room permit it. Call this the
+\emph{serial rule}. We assume exact issue scores in this section.
+
+\begin{lemma}\label{lem:pivot}
+On a fixed issue with a fixed queue, call $d$ pivotal if increasing
+its original entry room by one unit alone changes the allocation.
+A simultaneous nonnegative integer enlargement of entry rooms
+changes the allocation if and only if some pivotal dealer's room
+increases. Every pivotal dealer has spent all its daily capacity
+by the end of this issue.
+\end{lemma}
+\begin{proof}
+Compare two scans until the first differing decision. Counts
+are identical up to that unit. The difference must be that a
+previously excluded unit is now accepted. The stock and local
+limit both permitted it originally. Only the daily limit of
+its dealer prevented acceptance. That dealer has already filled
+its original daily room on this issue. One extra lot for this
+dealer alone therefore suffices, either at this unit or at an
+earlier newly admissible unit of the same dealer. In both cases
+the dealer finishes with strictly more than its original award.
+
+Conversely, take the first change in a scan with a single
+pivotal increment. If the simultaneous enlargement agrees with
+the original up to that unit, it too accepts that unit.
+If it differs earlier, the preceding argument already gives
+a strict increase for the first newly admitted dealer.
+\end{proof}
+
+For a fixed hidden book, a repricing is therefore safe exactly
+when no crossed issue $i$ has a winner pivotal at the rationed
+issue $j$ it crosses. To see necessity, take the first such
+$j$ in the replay. Either the portfolio has already changed or
+\eqref{eq:cross} and Lemma~\ref{lem:pivot} change it there.
+A changed quantity on a processed security cannot be repaired
+by a later auction. Sufficiency follows from the same lemma at
+the first putative change. In particular, under this rule one
+may replace $R_{dj}$ by $\min(1,R_{dj})$ even at a sellout
+in \eqref{eq:need}. The one-lot test need not be valid for
+other rationing rules.
+
+\subsection{What can be learned without seeing a losing bid?}
+
+For sharpness one must say which hidden books count. We use a
+relaxed class designed to give losing bidders wide latitude.
+It conditions on submitted and accepted par, aggregate supply,
+the winning dealer ladders and two bid levels per dealer per
+issue. Assume these observations satisfy the visible caps.
+Entry ceilings on a single issue before any discretionary
+exclusions are $L_j=\lfloor T_j/4\rfloor$. In the first class
+the available daily limit of each winning dealer can be any
+integer from $W_d$ to 5,000, independently of these local caps.
+The public outcome fixes no relative order on tied bids or
+tied issues. Each completion selects tie orders once.
+
+We allow an additional bidder whose entire demand can be blocked
+on each issue, with no effect on the award queue. Its bids count
+in submitted quantity and score. It can submit any number of lots
+at up to two nonnegative integer spreads, with no upper rate
+bound. This is a modeling device for a pool of unsuccessful
+orders. A single eligible dealer may also lose lots because of
+capacity or competition. All eligible units of each winning
+dealer follow the queue rule. The class is nonempty: assign all
+unsuccessful lots to the blocked bidder and use the observed
+ladders for the remaining orders. This deliberately forgoes
+information on the number of active bidders and their legacy
+obligations. Sharpness below refers to this class. Bounds on
+the size, rate or score eligibility of blocked tenders can
+shrink the feasible set.
+
+Take a dealer $d$ that wins at least one full issue. Let
+$t_d=\min_{i\in I:\,w_{di}>0} b_i$, and consider $j\in J$.
+The following construction produces a finite set $E_{dj}$ of
+scores. Discard the pair if $V_j=0$ or $w_{dj}\ge L_j$.
+Write $\ell_{dj}$ for the lowest excess rate among the dealer's
+awards on $j$, with value $+\infty$ in the absence of an award.
+Define a lower rate $c$ as follows.
+\begin{itemize}
+\item If $A_j<V_j$, set $c=0$.
+\item At a positive sellout, let $c$ be the lowest excess rate
+among \emph{all} awards. Discard the pair unless some dealer
+other than $d$ wins a unit at $c$.
+\end{itemize}
+If $d$ has two distinct winning rates, set $a=\ell_{dj}$.
+Otherwise set $a=c$. Retain the scores
+\begin{equation}\label{eq:piv}
+ E_{dj}=\left\{\frac{M_j+z}{S_j}:
+ \begin{array}{l}
+ z\in\mathbb Z,\quad z\ge a,\quad M_j+z\le S_j t_d,\\
+ z\le\ell_{dj}\ \text{if }U_j=1
+ \end{array}\right\}.
+\end{equation}
+Discarded pairs have empty sets. Write
+$\pi_d=\max\bigcup_{j\in J} E_{dj}$, with the same empty-set
+convention as before.
+
+\begin{theorem}\label{thm:exact}
+In the relaxed class, $E_{dj}$ is precisely the set of scores
+at which $d$ can be pivotal on $j$. Replacing $\beta_i$ in
+\eqref{eq:keep} by
+\[
+ \beta_i^{\rm ser}=\max_{d:\, w_{di}>0}\pi_d
+\]
+gives a necessary and sufficient retained mass on every full
+issue for safety over this class. The resulting lower bounds
+on the vector of retained masses hold coordinate by coordinate
+and are jointly attainable.
+\end{theorem}
+
+\begin{proof}
+A pivotal dealer has no later awards. Hence $b_j\le t_d$ and
+its local ceiling permits another unit. Consider the first new
+unit in Lemma~\ref{lem:pivot}. Its rate is at most
+$\ell_{dj}$, since the dealer already received every one of its
+original units before this decision. With two occupied rate
+levels it must join the lower one. At a sellout at least one
+other dealer's unit is still to be served in the original queue.
+The last such unit is at the overall minimum rate, so the new
+unit bids at least that rate. Its premium contributes to $z$.
+If $U_j=1$, it alone supplies $z$. These observations give all
+the restrictions in \eqref{eq:piv}.
+
+Conversely, fix an admissible $z$. On $j$, add one losing unit
+of $d$ at spread $z$ if $U_j=1$, and at spread $a$ otherwise.
+In the latter case the blocked bidder takes $U_j-1$ units with
+total premium $z-a$ by putting that mass on one unit and zero
+on any remaining ones. The two-level constraint is satisfied.
+Place the extra eligible unit after all of $d$'s wins in its
+tier and before a rival's last marginal unit if the issue sells
+out and the new unit ties that rate. The queue has such an
+ordering by construction. With unused supply it suffices that
+the extra unit come after the dealer's own awards.
+
+On every other rationed issue assign all losing lots to the
+blocked bidder. Each has at least one such lot, so we can raise
+its score above every full score and above $b_j$. Order tied
+full issues before $j$. All other awards of $d$ now precede $j$.
+Give $d$ daily capacity $W_d$ and other winners their maximum
+daily capacities. Original winning units all fit. The extra unit
+of $d$ fails on the daily limit alone and is admitted with one
+more lot. Thus \eqref{eq:piv} suffices.
+
+If a full issue $i$ is reduced below the proposed bound, its
+old score strictly falls and the new score is at most an
+attainable pivotal priority of a winner. Use the construction
+for a pair attaining the maximum. It puts $i$ before $j$
+originally. If the reduced score ties $j$, put $j$ first in
+that tie, which is possible since originally $i$ had a strictly
+higher score. If the old score tied $j$, the new score is
+strictly lower. In either case a single fixed tie key suffices.
+The crossing changes the portfolio, irrespective of the other
+reductions. Conversely, retaining the stated masses rules out
+every such crossing. Joint attainability follows from the
+integer bid construction in Section~\ref{sec:divide}.
+\end{proof}
+
+\subsection{Allowing for a known range of outstanding loans}
+
+The same proof covers a second class. Suppose dealer $d$ can have
+integer old loans $y_{dk}$ in $[0,B_{dk}]$ independently before
+imposing the daily and local ceilings. Put $C_d=5000-\sum_k y_{dk}$
+and allow new lots up to $(L_k-y_{dk})_+$ on issue $k$.
+For any positive new award, first reduce $B_{dk}$ to at most
+$L_k-w_{dk}$. A legacy holding on a security with no new award
+can exceed a new lending ceiling. Include old issues with no
+auction today in the sum.
+
+\begin{corollary}\label{cor:box}
+For the class with these upper bounds, impose one additional
+test on a surviving pair in \eqref{eq:piv}:
+\begin{equation}\label{eq:box}
+ \sum_{k\ne j}B_{dk}+
+ \min\{B_{dj},L_j-w_{dj}-1\}\ \ge\ 5000-W_d .
+\end{equation}
+With this restriction the conclusion of Theorem~\ref{thm:exact}
+holds in the second class.
+\end{corollary}
+\begin{proof}
+Pivotality requires $C_d=W_d$ and one extra locally feasible
+lot at $j$. This proves necessity. Conversely, integer intervals
+starting at zero realize any total up to the sum of their
+endpoints. Choose old positions reaching $5000-W_d$ under
+the displayed limits and zero positions for all other dealers.
+The previous construction now applies verbatim.
+\end{proof}
+
+This statement uses upper bounds only. Requiring exact
+outstanding totals across dealers, or linking inventory choices
+on consecutive dates, would impose further restrictions.
+
+\section{How much of each dealer's saving fits?}\label{sec:divide}
+
+Let $c_i=M_i-K_i$ be the available cut in ticks on a full
+issue, using any one of the bounds above. A dealer can realize
+any retained mass $s\in\{0,\ldots,m_{di}\}$ on its $w_{di}>0$
+lots. Divide $s=q w_{di}+r$ with $0\le r<w_{di}$. Bid at
+excess rate $q$ on $w_{di}-r$ lots, and at $q+1$ on the
+remaining $r$ lots. The reduction never increases the dealer's
+total cost on that security at a common price per lot. An
+individual rate can increase when the two steps are rearranged.
+We give a separate calculation allowing only decreases at fixed
+bid sizes.
+
+In particular the whole set of integer reductions permitted by
+the certificate is
+\begin{equation}\label{eq:pack}
+ 0\le z_{di}\le m_{di},\qquad \sum_d z_{di}\le c_i,\qquad
+ z_{di}\in\mathbb Z.
+\end{equation}
+Here $z_{di}$ denotes a cut on a full issue, distinct from
+the missing premium $z_j$ on a rationed one. Summing available
+dealer mass shows we can use every $c_i$ at once. Reverting any
+collection of dealer actions leaves \eqref{eq:pack} feasible.
+
+Let $v_i>0$ be the dollar cost of a tick and define, for any
+set of dealers $S$,
+\begin{equation}\label{eq:rank}
+ V(S)=\sum_{i\in I}v_i\min\left(c_i,\sum_{d\in S}m_{di}\right),
+ \qquad s_d=V(\{d\}).
+\end{equation}
+This is the most that $S$ can save within the certificate.
+Indeed each summand is an upper bound, attained by assigning
+ticks to members of $S$ until the available reduction or their
+premium mass runs out. The individual maxima $s_d$ hold all
+other bids fixed. They typically compete for some of the same
+ticks. Restrict attention to $D=\{d:s_d>0\}$.
+
+\begin{proposition}\label{prop:share}
+For a nonempty $D$, the largest common fraction of each $s_d$
+that can be delivered in expectation by randomizing over safe
+integer profiles is
+\[
+ \rho=\min_{\varnothing\ne S\subseteq D}
+ \frac{V(S)}{\sum_{d\in S}s_d}.
+\]
+Every realization can attain the full aggregate cut $V(D)$.
+In a deterministic profile the smallest possible number of
+dealers in $D$ receiving no cut is
+\[
+ \delta=\max_{S\subseteq D}
+ \left(|S|-\sum_{i:\,\exists d\in S,\ m_{di}>0}c_i\right).
+\]
+\end{proposition}
+
+\begin{proof}
+Every set $S$ imposes the displayed bound on the common fraction
+by \eqref{eq:rank}. Conversely, for a proposed fraction $x$,
+link a source to each dealer with capacity $xs_d$, the dealer
+to each issue with capacity $v_i m_{di}$, and each issue to a
+sink with capacity $v_i c_i$. Fix the dealers $S$ on the source
+side of a cut. Placing each issue on the cheaper side makes the
+cut capacity
+\[
+ x\sum_{d\notin S}s_d+V(S).
+\]
+By max-flow min-cut the required flow exists precisely when all
+the fraction inequalities hold. Any unused issue capacity can
+be assigned among its remaining dealer capacities, since
+$\sum_d m_{di}\ge c_i$.
+
+Divide each flow on issue $i$ by $v_i$. The resulting fractional
+tick assignment has sum $c_i$ and integral coordinate bounds.
+If a point has any fractional coordinate it has at least two.
+Transfer mass between two such coordinates up to the next integer
+in either direction. The original point is a convex combination
+of the two endpoints, each with fewer fractional coordinates.
+Repeating gives a distribution over integer assignments with the
+same expectations and the full cut in every realization. Take
+the product over issues.
+
+For the last claim, award one tick to as many distinct dealers
+as possible. Give source edges unit capacity, issue edges to
+the sink capacity $c_i$, and dealer-to-issue edges capacity
+$|D|+1$ when $m_{di}>0$, zero otherwise. Integrality yields a
+matching to individual ticks. A minimum cut placing dealers
+$S$ with the source must place their adjacent issues there too.
+Its value minimized over $S$ is $|D|-\delta$. Any remaining
+ticks can be filled without removing a matched tick.
+\end{proof}
+
+The flow argument uses standard cut optimization
+\cite{ggt}. One need not enumerate all dealer subsets.
+Start with $V(D)/\sum_{d\in D}s_d$. If the flow fails to meet
+all targets, a minimizing cut supplies a strictly smaller ratio.
+Replace the trial value by that ratio and repeat. There are
+finitely many subsets, and a feasible flow and its last binding
+cut certify equality. The deterministic count can use unit
+dealer-to-issue capacities in the program since each dealer can
+receive only one matched tick. These capacities leave the
+maximum flow value unchanged.
+
+\paragraph{Retaining each bid size.}
+For a disclosed line of $n$ lots at premium $p$, the feasible
+cuts at fixed size form $\{0,n,\ldots,pn\}$. For each issue
+start with the singleton set $\{0\}$ and add these sets in
+turn, keeping sums at most $c_i$. The largest remaining sum
+gives the exact fixed-size cut within the certificate. Equivalently
+minimize the retained sum above $K_i$. When using this latter
+calculation one can stop at $K_i+\max n$, since adding one
+step at a time first reaches $K_i$ with at most this overshoot.
+Equal rates may be merged after the change. This calculation
+takes disclosed loan lines as the blocks.
+
+\section{From the disclosures to a daily portfolio}\label{sec:data}
+
+\paragraph{Two clocks.}
+The New York Fed publishes operation results by issue. It
+separately releases individual loan data quarterly after about
+two years \cite{daily,transactions}. The first
+source supplies submitted and accepted par, actual and
+theoretical supply, outstanding loans and a weighted rate.
+The second identifies the counterparty, original and actual
+return dates, quantity, market value and fee rate. Together
+they identify every successful ladder up to the merging of
+equal rates. The data do not give the losing dealer-rate pairs.
+
+The source manifest fixes thirteen quarters from July 2021
+through September 2024. We use the trade date and security
+identifier to reconcile accepted par across sources before
+selecting days. Multiple operations are aggregated for this
+check only. All 368,704 loan lines reconcile with the accepted
+quantities in the 137,260 issue rows over 818 operations on
+812 dates. Within each operation the submitted and accepted
+quantities also sum to both published totals.
+
+We use the first 67 dates through October 5, 2021 only to track
+possible earlier loans. The sample starts on the date of the
+FAQ used here. Six more dates have two operations each. The
+transaction sheets lack an operation identifier, so we omit
+each entire date. On June 29, 2022 one issue shows 699 lots
+accepted against 698 available. We omit the day rather than
+alter the published capacity. Excluding a single issue could
+remove evidence of room needed elsewhere. The result is 738
+daily auctions through September 30, 2024.
+
+\begin{center}
+{\tb
+\begin{tabular}{@{}lr@{}}
+\toprule
+Retained sample & Count\\
+\midrule
+Winning loan lines & 344,991\\
+Active dealer-days & 16,698\\
+Issue auctions & 126,650\\
+\quad Full, all awards at the minimum & 113,148\\
+\quad Full, some premium & 10,920\\
+\quad Rationed, no supply & 648\\
+\quad Rationed, stock left & 1,253\\
+\quad Rationed, positive sellout & 681\\
+\midrule
+Submitted par, millions of dollars & 29,334,308\\
+Awarded par, millions of dollars & 28,603,602\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+For every retained award the loan rate lies on the integer basis
+point grid and the dealer has at most two winning rates on that
+issue that day. All observed dealer awards fit one quarter of
+theoretical supply. The winning weighted rate reconstructed
+from the loan lines lies within 0.05 basis points of the published
+rate on each issue with positive awards. The latter comparison is
+a data check. We compute full scores from unrounded bid mass
+and bound missing scores by \eqref{eq:grid}. The maximum new par
+for a dealer-day is \$4.921 billion. Old loans can absorb the
+remaining \$79 million, so this observation yields no positive
+unconditional lower bound on unused room.
+
+\paragraph{Valuing a tick.}
+A line of market value $H$ dollars, annual rate $r$ in basis
+points and contractual term $\tau$ in calendar days carries a
+scheduled charge $Hr\tau/(10^4\cdot360)$ \cite{terms}. We use
+the original maturity for $\tau$. This excludes penalty fees,
+fails charges, collateral costs and any extension after maturity.
+The sample has 2,309 lines with actual return after maturity.
+We later remove repricing on every affected issue.
+
+For a fixed full security and date, a common price per lot makes
+the fee linear in total premium mass even when rates are regrouped.
+Market values are reported in millions to four decimal places.
+For a line with $n$ lots and reported value $H$ dollars, allow
+a price per lot from $(H-50)/n$ to $(H+50)/n$. On each of the
+10,920 full issues with positive premium the intersection of
+these closed intervals is nonempty. Ten intersections consist
+of a single point. The ratio of total reported value to total lots falls
+outside the intersection in 2,464 cases. We use the midpoint
+of the intersection. Denote that midpoint by $p_i^{\$}$. Set
+\[
+ v_i=\frac{\tau_i p_i^{\$}}{10^4\cdot360}.
+\]
+The total premium on these issues is \$22,641,295.27 at the
+midpoints and \$22,641,295.38 when computed line by line.
+For the main reduction, moving every price to the bottom or top
+of its intersection gives \$18,434,442.55 and \$18,434,445.36.
+The much larger uncertainty concerns the auction mechanism.
+
+\paragraph{Optional balance bounds.}
+The main test uses neither previous dealer identities nor a model
+of returns at noon. To gauge their potential importance, for
+each dealer and security sum the face value of earlier loans
+whose actual return date is on or after the present auction
+date. Denote this amount by $B^0_{dk}$. Include the full face
+of each such loan even if part has been returned and include
+loans from excluded dates. A return dated today can occur on
+either side of the auction. This deliberately generous stock
+estimate gives a lower bound on room under complete coverage,
+no undocumented carry-in and stable dealer accounts. We take
+the capacity-relevant lot count to be integral. If an old loan
+has been partly returned, counting its entire initial face is
+still an upper bound. For
+securities with a reported outstanding amount $O_k$, set
+\[
+ B^1_{dk}=\min\{B^0_{dk},\lceil O_k\rceil\}.
+\]
+All quantities here are in lots. Keep $B^0_{dk}$ when the
+security is absent from today's operation. We use ceilings to
+allow partially returned balances and treat these as upper
+bounds for effective integral legacy usage. For either choice,
+\begin{equation}\label{eq:inventory}
+ h_d=\left(5000-W_d-\sum_k B^a_{dk}\right)_+,\qquad a=0,1,
+\end{equation}
+is conservative under the indicated assumptions. The sharper
+serial calculation also imposes the issue restrictions in
+Corollary~\ref{cor:box} with $B^1$.
+
+Counterparty labels change across files. The replication code
+lists the links used for the inventory exercise and checks
+that no two contemporaneous names are merged. On June 24, 2022
+one reported inventory exceeds the sum of the candidate earlier
+positions. We discard the inventory restrictions on that entire
+date. In the other calculations $B^0$ gives positive room on
+12,530 dealer-days and $B^1$ on 13,632. These checks do not
+identify intraday returns. The inventory calculations remain
+conditional even on dates that reconcile.
+
+\section{How much of the premium is covered?}\label{sec:results}
+
+Scheduled charges across all awards total \$180.08 million.
+At the five-basis-point minimum the same loans would cost
+\$58.17 million. Of the \$121.90 million difference,
+\$99.26 million belongs to rationed issues, which we leave
+untouched. We measure reductions against the remaining
+\$22.64 million and keep the full-market denominator visible.
+
+\begin{center}
+{\tb
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Within-issue assumption & Cuts & To floor & \$ million & Share\\
+\midrule
+No local ceiling or spare test &10,400&7,038&15.574&68.79\%\\
+Add local ceilings &10,430&7,060&16.130&71.24\%\\
+Use spare stock, main test &10,741&7,180&18.434&81.42\%\\
+One-lot test at sellouts &10,788&7,224&21.485&94.89\%\\
+Sharp serial bound &10,789&7,338&21.485&94.89\%\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+\noindent
+Each row counts issues with a strictly positive cut and those
+that reach the five-basis-point floor. The first row drops local limits, takes
+$m^*_{dj}=U_j$ at positive supply and uses the observed winning
+portfolios. The second uses $R_{dj}$ throughout. The third uses
+\eqref{eq:need}, the fourth uses $\min(1,R_{dj})$ throughout,
+and the fifth uses \eqref{eq:piv}. All five take $h_d=0$.
+The last two rows differ by \$47.36 across 114 issues. The
+one-lot test alone captures almost all the sharp dollar
+reduction, although it can leave one tick where the sharper
+analysis permits the reserve price.
+
+The main test cuts 49,749,875 of the 61,819,692 premium ticks
+on full issues. It reaches the floor on 7,180 issues, cuts part
+of the fee on 3,561, and certifies no cut on 179. Those last
+179 account for \$3.22 million of the \$4.21 million that
+remains. The reduction of \$18.43 million is 10.24\% of
+scheduled charges and 15.12\% of all above-minimum charges.
+This calculation fixes rival orders outside the specified
+edits. Bidders could respond differently to a new design.
+
+\subsection{The information in a later award}
+
+We can turn off the rightmost sum in \eqref{eq:tail} without
+changing any bids, quantities or local limits. The test then
+requires separation from every potentially relevant rationed
+score, even if a later award would have established ample room.
+This comparison measures the value of information in the proof.
+It keeps all issues in the replay.
+
+\begin{center}
+{\tb
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Full lots counted in \eqref{eq:tail} & Issues cut & \$ million & Lost vs.\ all\\
+\midrule
+None &7,594&5.980&12.455\\
+Only issues clearing at the minimum &10,554&14.589&3.846\\
+Only issues with positive premium &9,683&13.829&4.606\\
+All &10,741&18.434&0.000\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+Withholding all later awards reduces the certified amount on
+4,427 issues across 453 dates. Perhaps surprisingly, observing
+the later loans on full issues with no premium is more useful
+here than observing only the loans on issues with a premium.
+Their zero scores put these lots strictly behind any positive
+score. Although they contribute nothing to the measured premium,
+discarding them costs \$4.61 million even when all other evidence
+is available. The contributions of the two groups overlap.
+
+\subsection{Where the order matters}
+
+\begin{center}
+{\tb
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Other issues that day & Dates & Issues & Premium & Cut & Share\\
+\midrule
+None rationed &51&647&1.190&1.190&100.00\%\\
+Only zero supply rationed &26&368&0.562&0.562&100.00\%\\
+Rationed with stock left only$^*$ &229&3,155&5.880&5.644&95.98\%\\
+Some positive sellout &432&6,750&15.009&11.039&73.55\%\\
+\midrule
+Total &738&10,920&22.641&18.434&81.42\%\\
+\bottomrule
+\end{tabular}}
+\end{center}
+\noindent
+Issues count full securities with positive premium. Values are
+millions of dollars. $^*$At least one rationed issue has positive
+supply and all such issues have stock left. A positive sellout
+in this table also requires unsuccessful bids.
+
+On the 77 dates in the top two rows the entire premium can be
+removed by inspection. Those days account for just \$1.75
+million. Days with rationing at positive supply contribute
+\$16.68 million. Positive sellouts account for \$3.97 million
+of the \$4.21 million that the main test leaves in place.
+The result is especially sensitive to the interpretation of
+competition at a marginal tie. Extending the one-lot argument
+to sellouts changes only 56 full issues on 38 dates yet adds
+\$3.05 million.
+
+On May 26, 2023 one fully served issue has 2,018 lots and
+861,304 premium ticks. A competing auction attracts bids for 3,844 lots and
+sells all 3,403 available lots. The main test retains
+as a possible score $410165/961$. Multiplying by 2,018 gives
+$861303+787/961$, so \eqref{eq:keep} leaves the entire
+premium in place. Under the one-lot rule that competing auction
+drops out. The largest remaining comparison comes from
+$242/471$, leaving just 1,037 ticks. Across all full issues
+that day the reduction rises from \$115,259.81 under the main
+test to \$1,044,443.76 under the sharp serial rule.
+This difference is driven by what additional room can change
+at a sellout. A close estimate of the transaction price would
+not resolve it.
+
+\subsection{Shared reductions}
+
+Two shortcuts would overstate the main comparison. First,
+dropping winners who pay no premium from the crossing checks
+raises the computed reduction by \$131,969.95 on 117 issues.
+Those dealers have no fees to cut above the minimum on the
+issue in question. Their quantities still enter
+\eqref{eq:cross}. Second, calculating each dealer's maximum
+with all rivals fixed and summing gives \$18,591,798.94.
+The excess over the feasible common amount is \$157,354.99,
+spread across 1,599 issues. The first shortcut omits constraints.
+The second counts some opportunities more than once.
+
+The aggregate cut is 99.15\% of the sum of the individual
+maxima. The dealer-by-dealer constraint can be much tighter.
+Across 10,572 dealer-days with a positive individual opportunity,
+the daily fraction $\rho$ equals one on 479 dates and falls below
+one half on 18. On 255 dates some proper subset of dealers imposes
+a stricter fraction than the aggregate. Even when all that is
+required is a single tick, 11 dates force at least one dealer
+to receive nothing in a deterministic profile. The sum of these
+daily minima $\delta$ is 30 dealer-days.
+
+\paragraph{Three ticks for nine dealers.}
+On July 26, 2023, the tightest date, the full issues together allow
+\$791.27 against individual amounts summing to \$802.04.
+One issue has 3,311 lots and 89,316 ticks. A competing issue
+with 663 submitted lots and 436 awarded lots leaves
+$1052/39$ as the highest relevant score. The exact multiplication
+is
+\[
+ 3311\cdot\frac{1052}{39}
+ = 89312+\frac{4}{39}.
+\]
+Hence 89,313 ticks must remain under the test. All fourteen
+winners on that issue have enough premium to claim the entire
+three-tick cut individually. Nine have no other opportunity
+that day. Together these nine can receive at most three of the
+27 ticks they could claim separately. That set gives
+$\rho\le1/9$ and $\delta\ge6$. A feasible flow and matching
+attain both bounds. The entire three-tick cut costs about
+83 cents. This sharp fractional conflict is small in dollars.
+
+\paragraph{Computational certificates.}
+We solve the daily flow problems in rational arithmetic.
+Each date has a feasible flow and a binding dealer set.
+At most six flow evaluations per date are needed for the
+fraction in this sample. Rounding fractional ticks down and
+then assigning the remaining ticks in descending order of
+fractional part on each issue gives a deterministic full cut.
+Against the target $\rho s_d$, the largest individual deficit
+in this construction is \$1.24. The code separately checks
+$\delta$ by a cut attaining the matching bound.
+
+\subsection{Which assumptions move the estimate?}
+
+\begin{center}
+{\tb
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Modification & Issues cut & \$ million & Share\\
+\midrule
+Main specification &10,741&18.434&81.42\%\\
+Only reduce existing line rates &9,625&18.316&80.90\%\\
+Drop the losing-score grid &10,676&18.434&81.42\%\\
+Allow 0.1 bp ranking slack &10,080&18.236&80.54\%\\
+Allow 1 bp ranking slack &7,380&17.015&75.15\%\\
+Use earlier loan balances $B^0$ &10,874&22.428&99.06\%\\
+Also use issue disclosures $B^1$ &10,877&22.429&99.06\%\\
+Sharp serial, balance intervals &10,880&22.579&99.73\%\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+Restricting all cuts to existing bid sizes costs \$118,050.40.
+Using the whole interval between $M_j/S_j$ and the upper
+endpoint in \eqref{eq:grid} instead of the integer grid
+costs just \$512.36. The grid matters substantially more to
+the sharing problem on July 26 than to total fees. Allowing
+a full basis point of error in the ranking comparisons costs
+\$1.42 million. In the opposite direction, allowing positive
+unused room under the legacy bounds nearly exhausts the
+premium. Most of this change comes from linking yesterday's
+loans to today's dealers. Going from $B^0$ to $B^1$ adds
+only \$155.72 in the main specification.
+
+\begin{center}
+{\tb
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Sample & Dates & Premium & Main cut & Share\\
+\midrule
+Oct.\ 6--Dec.\ 2021 &58&0.881&0.835&94.81\%\\
+2022 &246&9.191&7.531&81.93\%\\
+2023 &247&10.040&7.939&79.07\%\\
+Jan.--Sept.\ 2024 &187&2.529&2.130&84.21\%\\
+\midrule
+Omit ten largest cut dates &728&19.312&15.206&78.74\%\\
+Omit ten largest residual dates &728&19.377&17.903&92.40\%\\
+No late returns on repriced issue &738&18.017&14.358&79.69\%\\
+\bottomrule
+\end{tabular}}
+\end{center}
+
+The last three rows are separate restrictions on the full
+panel, in millions of dollars. Residual means full premium less
+the main cut. In the last row we keep all original orders when
+checking capacity, but refrain from repricing any full issue
+with a late return. Restricting the days themselves to those
+with no late returns leaves 156 dates and a covered share
+of 85.00\%. Treasury bills alone give 81.87\%, and other
+securities give 80.47\%. The finite-panel totals do not require
+a sampling model. The exclusions illustrate concentration and
+do not constitute confidence intervals.
+
+\section{What a replay can establish}\label{sec:end}
+
+The largest estimates depend on how ties are handled and
+how much can be learned about old balances. Under a fixed
+unit queue, the last full award of a dealer rules out every
+strictly earlier pivotal auction for that dealer. Under more
+general rationing, the quantity of later awards matters.
+Publishing the submitted weighted rate as well as the
+winning rate would remove the uncertainty about the score.
+For a serial rule, one further bit per dealer and rationed
+issue, indicating whether one more unit of room changes the
+allocation, would make the pathwise crossing test exact
+without disclosing losing ladders.
+
+Three qualifications are important. First, a reported aggregate
+that excluded orders before computing scores could invalidate
+\eqref{eq:score}. Second, a fresh discretionary decision or a
+reranking of untouched issues could invalidate \eqref{eq:cross}.
+Third, a real dealer chooses a fee before observing the day's
+book. A cut that passes here might fail on another day's orders.
+The results price the extent of retrospective flexibility in
+the observed allocation. They do not value the insurance that
+a high bid may have supplied before the auction.
+
+\appendix
+\section{Independent checks}\label{sec:audit}
+
+The \href{https://github.com/GhoulRabbit/securities-lending-priority/tree/v1.0}{replication archive}
+includes the source manifest, full programs and aggregate
+outputs. An independent implementation checks the upper-score
+calculation in \eqref{eq:grid} from the other end. For a retained
+mass $k<M_i$ it tests the \emph{lowest} score that could
+cross it. Its integer numerator on $j$ is
+\[
+ p=\max\{M_j,\lceil S_j k/S_i\rceil\}.
+\]
+If $p/S_j>b_i$ the original order rules out a crossing.
+Otherwise, compute the later lots directly by counting
+$S_j M_l<p S_l$ on the dealer's full issues $l$. Their
+number is nondecreasing as $p$ increases. Thus if they
+suffice at this first score they suffice throughout.
+For the serial calculation enforce the additional lower
+and upper rate restrictions in \eqref{eq:piv}, beginning
+with the cheapest eligible unit that could displace a rival.
+
+The calculations agree on all 10,920 issues with positive full
+premium. Where the main test retains mass, lowering it by one
+tick fails the test in all 3,740 cases. The analogous count is
+3,582 for the sharp serial rule. Failure of the main test alone
+does not establish a change in observed loan quantities.
+The difference between these statements is the constructive
+part of Theorem~\ref{thm:exact}.
+
+A small-book enumeration checks 2,560 public configurations
+with up to three awarded units, one or two hidden units and
+two active dealers, allowing also a blocked bidder. It examines
+11,152 hidden multisets within the score range and 51,612
+queue comparisons. Separate tests check 12,150 legacy constraints
+and 9,996 fixed-size thresholds. In generated multi-issue
+books the serial path criterion agrees on 10,772 replays,
+including 955 unprotected changes. All 8,079 protected serial
+and 5,380 protected proportional replays preserve the required
+positions. We also compare both flow results with all dealer
+subsets in 500 generated games of up to seven dealers.
+
+\Needspace{9\baselineskip}
+\section*{Acknowledgment}
+Zirun Nie initiated the finance research program and requested
+reproducible studies using public data. Astra, an OpenAI Codex
+assistant, formulated this auction question, reviewed the
+literature and program rules, developed the results and
+proofs, assembled and analyzed the data, wrote and tested the
+replication code, and drafted and revised this paper. Source data are from the Federal Reserve Bank of New York
+\cite{daily,transactions}, subject to its
+\href{https://www.newyorkfed.org/privacy/termsofuse}{Terms of Use}.
+The calculations and interpretations are independent of the Bank
+and do not imply its endorsement.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{bk} J.-P. Benoît and V. Krishna.
+\href{https://doi.org/10.1111/1467-937X.00164}{Multiple-object auctions with budget constrained bidders}.
+\emph{Review of Economic Studies} \textbf{68} (2001), 155--179.
+
+\bibitem{terms} Federal Reserve Bank of New York.
+\href{https://www.newyorkfed.org/markets/sec_terms}{Program Terms and Conditions}
+(February 15, 2012) and
+\href{https://www.newyorkfed.org/markets/sec_faq.html}{FAQs: SOMA Securities Lending Program}
+(October 6, 2021), section on bidding.
+
+\bibitem{daily} Federal Reserve Bank of New York.
+\href{https://www.newyorkfed.org/markets/desk-operations/securities-lending}{Securities Lending Operations}
+and \href{https://markets.newyorkfed.org/static/docs/markets-api.html}{Markets Data APIs}.
+Issue results, July 2021 through September 2024.
+
+\bibitem{transactions} Federal Reserve Bank of New York.
+\href{https://www.newyorkfed.org/markets/omo_transaction_data}{Historical Transaction Data}.
+Securities lending workbooks, 2021 Q3 through 2024 Q3.
+See \href{https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/securities-lending}{Securities Lending} for the release schedule.
+
+\bibitem{fg} M. J. Fleming and K. D. Garbade.
+\href{https://doi.org/10.1016/j.jfi.2006.12.003}{Dealer behavior in the specials market for US Treasury securities}.
+\emph{Journal of Financial Intermediation} \textbf{16} (2007), 204--228.
+
+\bibitem{ggt} G. Gallo, M. D. Grigoriadis and R. E. Tarjan.
+\href{https://doi.org/10.1137/0218003}{A fast parametric maximum flow algorithm and applications}.
+\emph{SIAM Journal on Computing} \textbf{18} (1989), 30--55.
+
+\bibitem{hkz} A. Hortaçsu, J. Kastl and A. Zhang.
+\href{https://doi.org/10.1257/aer.20160675}{Bid shading and bidder surplus in the US Treasury auction system}.
+\emph{American Economic Review} \textbf{108} (2018), 147--169.
+
+\bibitem{kw} B. Kasberger and K. Woodward.
+\href{https://doi.org/10.1016/j.jet.2025.106008}{Bidding in multi-unit auctions under limited information}.
+\emph{Journal of Economic Theory} \textbf{226} (2025), 106008.
+\end{thebibliography}
+\end{document}

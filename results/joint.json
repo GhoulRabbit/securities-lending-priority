@@ -1,0 +1,19 @@
+{
+  "all_unilateral": 479,
+  "below50": 18,
+  "below90": 41,
+  "dates": 738,
+  "days_missing": 11,
+  "deterministic_zero": 30,
+  "low_dates": [
+    "2023-07-26"
+  ],
+  "max_dollar_shortfall": "1.236101",
+  "max_rounds": 6,
+  "median": "1.00000000",
+  "minimum": "0.11111111",
+  "participants": 10572,
+  "strict_cut": 255,
+  "tiny_games": 500,
+  "unavoidable_zero": 30
+}
