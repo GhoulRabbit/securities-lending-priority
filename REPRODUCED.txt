@@ -1,3 +1,9 @@
+Current typesetting, 20 pages
+paper.pdf SHA-256  8e54c1fd3da08fa5928d7f181671a59cb52654ec7a6a9ecc1738c14badca63a6
+paper.tex SHA-256  412a5b3534e2f43e8bedc662988bb36dcb6a60bb94f962395c73fc4c91619d77
+
+Original verification record, commit 93c35f8ec92c3540eab980dd88aa522bbd86707d
+
 Reproduction record, December 19, 2026
 How much can securities lending bids fall without changing any loan? · Version 1.0
 Windows x64, CPython 3.12.14, xlrd 2.0.2. Assertions on.

@@ -46,7 +46,7 @@ increments were available to them together.
 These are retrospective comparisons at fixed quantities and rival
 orders. They do not measure attainable trading profits.
 
-\section{A loan that moves another auction}\label{sec:example}
+\section{Allocation effects across securities lending auctions}\label{sec:example}
 
 A dealer asks to borrow a Treasury note. The lender fills every
 request for that note. Would a lower bid have secured the same
@@ -106,7 +106,7 @@ each dealer its entire individual saving can spend the same
 reduction twice. We compute the fraction that all dealers
 can receive together.
 
-\paragraph{The empirical question.}
+\paragraph{Empirical scope of bid reductions.}
 Fleming and Garbade \cite{fg} use securities loan auctions
 from 1999 to 2002 and private-market prices to study the law
 of one price. They find that dealers sometimes overpay even
@@ -145,9 +145,9 @@ losing the bill, even if the hidden bid turns out to be 5.
 None of our dollar amounts requires a claim about what the
 bidder knew or how it should have behaved.
 
-\section{What the auction record reveals}\label{sec:record}
+\section{Identification from auction records}\label{sec:record}
 
-\paragraph{The institution.}
+\paragraph{Institutional setting.}
 The System Open Market Account (SOMA) lends securities to primary
 dealers against securities collateral. The New York Fed's terms and
 October 2021 FAQ \cite{terms} describe multiple-price auctions,
@@ -240,7 +240,7 @@ have intervened. We also report a bound dropping \eqref{eq:spare}.
 These conditions allow prorating marginal ties after clipping
 each dealer's requests, with fixed rounding and tie keys.
 
-\paragraph{What may change.}
+\paragraph{Admissible changes to bids.}
 On each full issue we allow a dealer to replace its winning
 schedule by at most two rates with the same total lots and
 weakly smaller premium mass. All bids on rationed issues stay
@@ -254,7 +254,7 @@ that can reproduce the record. The test below holds uniformly
 over these choices. It also covers reversions to the original
 bids by any subset of dealers.
 
-\paragraph{Why one can follow the original allocation.}
+\paragraph{Preservation of the original allocation.}
 Trace the new order up to the first change in the allocation,
 ignoring the intended rate changes on $I$. A full issue cannot
 be the first change. Earlier quantities are original quantities,
@@ -317,7 +317,7 @@ and $L_{dj}$ to equal $w_{dj}$. Again daily room can be
 increased without changing the effective quantity. At zero supply the allocation is always empty.
 \end{proof}
 
-\paragraph{An order statistic.}
+\paragraph{The relevant order statistic.}
 Make a sorted list $D_d$ for each dealer. Include $w_{di}$
 copies of $b_i$ for every $i\in I$, even when the score is zero.
 Use ascending order. Let $n_{dj}=m^*_{dj}-h_d$.
@@ -338,7 +338,7 @@ The right-hand side is then at least $m^*_{dj}$.
 Lemma~\ref{lem:room} applies. Strict inequalities in this
 argument allow the observer to be ignorant of tie order.
 
-\paragraph{Which priorities can cross?}
+\paragraph{Reversals in auction priority}
 For every $i\in I$, consider each $d$ with $w_{di}>0$ and
 each retained $(d,j)$. If issue $j$ originally followed $i$,
 could cross it, and could benefit from the increase in room
@@ -453,7 +453,7 @@ may replace $R_{dj}$ by $\min(1,R_{dj})$ even at a sellout
 in \eqref{eq:need}. The one-lot test need not be valid for
 other rationing rules.
 
-\subsection{What can be learned without seeing a losing bid?}
+\subsection{Identification without losing bids}
 
 For sharpness one must say which hidden books count. We use a
 relaxed class designed to give losing bidders wide latitude.
@@ -602,7 +602,7 @@ This statement uses upper bounds only. Requiring exact
 outstanding totals across dealers, or linking inventory choices
 on consecutive dates, would impose further restrictions.
 
-\section{How much of each dealer's saving fits?}\label{sec:divide}
+\section{Feasible fee savings by dealer}\label{sec:divide}
 
 Let $c_i=M_i-K_i$ be the available cut in ticks on a full
 issue, using any one of the bounds above. A dealer can realize
@@ -703,7 +703,7 @@ dealer-to-issue capacities in the program since each dealer can
 receive only one matched tick. These capacities leave the
 maximum flow value unchanged.
 
-\paragraph{Retaining each bid size.}
+\paragraph{Preservation of individual bid sizes.}
 For a disclosed line of $n$ lots at premium $p$, the feasible
 cuts at fixed size form $\{0,n,\ldots,pn\}$. For each issue
 start with the singleton set $\{0\}$ and add these sets in
@@ -717,7 +717,7 @@ takes disclosed loan lines as the blocks.
 
 \section{From the disclosures to a daily portfolio}\label{sec:data}
 
-\paragraph{Two clocks.}
+\paragraph{Timing of auction and loan disclosures.}
 The New York Fed publishes operation results by issue. It
 separately releases individual loan data quarterly after about
 two years \cite{daily,transactions}. The first
@@ -780,7 +780,7 @@ for a dealer-day is \$4.921 billion. Old loans can absorb the
 remaining \$79 million, so this observation yields no positive
 unconditional lower bound on unused room.
 
-\paragraph{Valuing a tick.}
+\paragraph{Value of a single tick.}
 A line of market value $H$ dollars, annual rate $r$ in basis
 points and contractual term $\tau$ in calendar days carries a
 scheduled charge $Hr\tau/(10^4\cdot360)$ \cite{terms}. We use
@@ -847,7 +847,7 @@ date. In the other calculations $B^0$ gives positive room on
 identify intraday returns. The inventory calculations remain
 conditional even on dates that reconcile.
 
-\section{How much of the premium is covered?}\label{sec:results}
+\section{Coverage of the observed premium}\label{sec:results}
 
 Scheduled charges across all awards total \$180.08 million.
 At the five-basis-point minimum the same loans would cost
@@ -924,7 +924,7 @@ score. Although they contribute nothing to the measured premium,
 discarding them costs \$4.61 million even when all other evidence
 is available. The contributions of the two groups overlap.
 
-\subsection{Where the order matters}
+\subsection{Sensitivity to auction ordering}
 
 \begin{center}
 {\tb
@@ -971,7 +971,7 @@ This difference is driven by what additional room can change
 at a sellout. A close estimate of the transaction price would
 not resolve it.
 
-\subsection{Shared reductions}
+\subsection{Joint fee reductions}
 
 Two shortcuts would overstate the main comparison. First,
 dropping winners who pay no premium from the crossing checks
@@ -1025,7 +1025,7 @@ Against the target $\rho s_d$, the largest individual deficit
 in this construction is \$1.24. The code separately checks
 $\delta$ by a cut attaining the matching bound.
 
-\subsection{Which assumptions move the estimate?}
+\subsection{Sensitivity to model assumptions}
 
 \begin{center}
 {\tb
@@ -1086,7 +1086,7 @@ securities give 80.47\%. The finite-panel totals do not require
 a sampling model. The exclusions illustrate concentration and
 do not constitute confidence intervals.
 
-\section{What a replay can establish}\label{sec:end}
+\section{Scope of the allocation replay}\label{sec:end}
 
 The largest estimates depend on how ties are handled and
 how much can be learned about old balances. Under a fixed
@@ -1153,16 +1153,7 @@ subsets in 500 generated games of up to seven dealers.
 
 \Needspace{9\baselineskip}
 \section*{Acknowledgment}
-Zirun Nie initiated the finance research program and requested
-reproducible studies using public data. Astra, an OpenAI Codex
-assistant, formulated this auction question, reviewed the
-literature and program rules, developed the results and
-proofs, assembled and analyzed the data, wrote and tested the
-replication code, and drafted and revised this paper. Source data are from the Federal Reserve Bank of New York
-\cite{daily,transactions}, subject to its
-\href{https://www.newyorkfed.org/privacy/termsofuse}{Terms of Use}.
-The calculations and interpretations are independent of the Bank
-and do not imply its endorsement.
+I initiated the finance research program and requested reproducible studies using public data. Astra, an AI assistant from OpenAI, formulated this auction question, reviewed the literature and program rules, developed the results and proofs, assembled and analyzed the data, wrote and tested the replication code, and drafted and revised this paper. Source data are from the Federal Reserve Bank of New York \cite{daily,transactions}, subject to its \href{https://www.newyorkfed.org/privacy/termsofuse}{Terms of Use}. The calculations and interpretations are independent of the Bank and do not imply its endorsement.
 
 \begin{thebibliography}{99}
 \raggedright
