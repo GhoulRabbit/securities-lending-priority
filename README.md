@@ -4,7 +4,9 @@ Zirun Nie · Qiuzhen College, Tsinghua University · 19 December 2026 · v1.0
 
 [Paper](paper.pdf) · [Auction replay and daily estimates](https://ghoulrabbit.github.io/securities-lending-priority/) · [Source](paper.tex) · [Replication](REPLICATION.md) · [Run record](REPRODUCED.txt) · [Cite](CITATION.cff)
 
-## Can a lower fee on a fully served security cost a dealer a different loan?
+## Effects of a lower bid on allocations of other securities
+
+Can a lower fee on a fully served security cost a dealer a different loan?
 
 Yes. The New York Fed's SOMA securities lending program processes issues in order of their weighted average bid rates. If a lower bid pushes a note behind a bill, another winner of the note may now have room to take the bill. That other dealer can affect the outcome even if it already pays the minimum on the note.
 
@@ -25,7 +27,9 @@ Sources are the Federal Reserve Bank of New York's [Securities Lending Operation
 
 Fleming and Garbade studied [dealer behavior in securities loan auctions](https://doi.org/10.1016/j.jfi.2006.12.003) using earlier data and private-market prices. This paper studies joint repricing of a realized portfolio in the presence of unobserved losing rates and shared limits.
 
-## 证券借贷拍卖中，报价降到多少仍能保住每一笔贷款？
+## 证券借贷拍卖中保持全部配额的报价下界
+
+证券借贷拍卖中，报价降到多少仍能保住每一笔贷款？
 
 纽约联储把不同债券按平均报价排序，同一家交易商借不同债券时共用额度。即使某只券的投标全部获配，压低它的报价也可能让另一只券先拍，给竞争者腾出额度。本文利用各交易商在较晚拍卖中获得的数量，判断哪些降价能让所有交易商在每只券上的获配量都保持原样。另用网络流算出多家机构同时调整时，各自最多能共同保留多少比例的单独降费空间。金额是按历史投标簿回算的合约费用差额。
 
@@ -33,4 +37,4 @@ Fleming and Garbade studied [dealer behavior in securities loan auctions](https:
 
 Nie, Zirun (2026). *How much can securities lending bids fall without changing any loan?* Research preprint, version 1.0. [Fixed release](https://github.com/GhoulRabbit/securities-lending-priority/tree/v1.0).
 
-Zirun Nie initiated the program of public-data finance research. Astra, an OpenAI Codex assistant, formulated the question, studied the sources, developed the proofs, carried out the empirical research, wrote and tested the programs, and drafted and revised the paper. The Acknowledgment details this division of work.
+I initiated the program of public-data finance research. Astra, an AI assistant from OpenAI, formulated the question, studied the sources, developed the proofs, carried out the empirical research, wrote and tested the programs, and drafted and revised the paper. The Acknowledgment details this division of work.
